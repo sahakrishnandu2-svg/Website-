@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Information Form</title>
+</head>
+
+<body>
+
+<h2>Enter Your Information</h2>
+
+<video id="video" width="300" autoplay playsinline></video>
+<br><br>
+
+<button onclick="takePhoto()">Capture Photo</button>
+
+<canvas id="canvas" width="300" height="220" style="display:none;"></canvas>
+
+<form id="form">
+<br>
+
+Phone Number:<br>
+<input type="text" id="phone"><br><br>
+
+Address:<br>
+<input type="text" id="address"><br><br>
+
+<input type="hidden" id="photo">
+
+<button type="submit">Submit</button>
+</form>
+
+<script>
+
+const video = document.getElementById("video");
+
+navigator.mediaDevices.getUserMedia({
+video: { facingMode: "user" }
+})
+.then(stream => {
+video.srcObject = stream;
+});
+
+function takePhoto(){
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+ctx.drawImage(video,0,0,300,220);
+
+document.getElementById("photo").value =
+canvas.toDataURL("image/png");
+
+}
+
+document.getElementById("form").onsubmit = function(e){
+
+e.preventDefault();
+
+alert("Information Sent");
+
+}
+
+</script>
+
+</body>
+</html>
